@@ -35,7 +35,8 @@ export default function SeriesTiles() {
 
   return (
     <div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-8">
+      {/* Tiles share the article cards' 16:9 cover ratio for a consistent shelf */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         {seriesNames.map((name) => {
           const parts = seriesMap.get(name)!;
           const isActive = activeSeries === name;
@@ -44,18 +45,24 @@ export default function SeriesTiles() {
               key={name}
               onClick={() => setActiveSeries(isActive ? null : name)}
               aria-pressed={isActive}
-              className={`focus-brass text-left rounded-lg border p-5 transition-colors ${
+              className={`focus-brass group text-left rounded-lg border overflow-hidden transition-colors ${
                 isActive
-                  ? "border-brand-gold bg-brand-gold/10"
-                  : "border-brand-line bg-brand-navyLift hover:border-brand-gold/40"
+                  ? "border-brand-gold"
+                  : "border-brand-line hover:border-brand-gold/50"
               }`}
             >
-              <p className="font-mono text-[10px] uppercase tag-eyebrow text-brand-gold mb-2">
-                {parts.length} {parts.length === 1 ? "part" : "parts"}
-              </p>
-              <p className="font-display text-lg text-brand-paper leading-snug">
-                {name}
-              </p>
+              <div
+                className={`aspect-video flex flex-col items-center justify-center gap-3 px-6 text-center border-b border-brand-line transition-colors ${
+                  isActive ? "bg-brand-gold/10" : "bg-brand-navyLift2"
+                }`}
+              >
+                <p className="font-mono text-[10px] uppercase tag-eyebrow text-brand-gold">
+                  {parts.length} {parts.length === 1 ? "part" : "parts"}
+                </p>
+                <p className="font-display text-lg text-brand-paper leading-snug group-hover:text-brand-gold transition-colors">
+                  {name}
+                </p>
+              </div>
             </button>
           );
         })}

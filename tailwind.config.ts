@@ -32,6 +32,30 @@ const config: Config = {
         "navy-vignette":
           "radial-gradient(ellipse at center, #121D33 0%, #0B1426 75%)",
       },
+      keyframes: {
+        "blob-drift-1": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(30px, 20px) scale(1.08)" },
+        },
+        "blob-drift-2": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(-24px, -16px) scale(1.05)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-22px)" },
+        },
+        bob: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(8px)" },
+        },
+      },
+      animation: {
+        "blob-drift-1": "blob-drift-1 14s ease-in-out infinite",
+        "blob-drift-2": "blob-drift-2 18s ease-in-out infinite",
+        float: "float 9s ease-in-out infinite",
+        bob: "bob 2.2s ease-in-out infinite",
+      },
     },
   },
   plugins: [],
