@@ -23,7 +23,7 @@ export default function ArticleCard({ article, index }: { article: Article; inde
         href={`/articles/${article.slug}`}
         className="focus-brass group block rounded-lg border border-brand-line bg-brand-navyLift overflow-hidden hover:border-brand-gold/50 transition-colors h-full"
       >
-        <div className="aspect-[4/3] bg-brand-navy border-b border-brand-line flex items-center justify-center">
+        <div className="aspect-video bg-brand-navy border-b border-brand-line flex items-center justify-center">
           <span className="font-mono text-[10px] text-brand-slate uppercase tag-eyebrow">
             Cover
           </span>

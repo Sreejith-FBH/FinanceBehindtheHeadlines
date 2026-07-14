@@ -44,3 +44,38 @@ body {
 .text-glow {
   text-shadow: 0 0 24px rgba(217, 200, 154, 0.35);
 }
+
+/* Ledger dot-grid — drifts slowly like graph paper underfoot. */
+.bg-dot-drift {
+  background-image: radial-gradient(rgba(184, 162, 122, 0.55) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: dot-drift 40s linear infinite;
+}
+@keyframes dot-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 280px 280px;
+  }
+}
+
+/* Panning rule-lines — evokes ruled ledger pages sliding past. */
+.bg-line-pan {
+  background-image: repeating-linear-gradient(
+    100deg,
+    rgba(184, 162, 122, 0.4) 0px,
+    rgba(184, 162, 122, 0.4) 1px,
+    transparent 1px,
+    transparent 64px
+  );
+  animation: line-pan 32s linear infinite;
+}
+@keyframes line-pan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 640px 0;
+  }
+}
